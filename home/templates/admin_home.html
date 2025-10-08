@@ -1,0 +1,20 @@
+{% extends 'base.html' %}
+{% load static %}  <!-- Load static files -->
+
+{% block head %}
+    <link rel="stylesheet" type="text/css" href="{% static 'css/admin_home.css' %}">
+    <script src="{% static 'scripts/admin_home.js' %}" defer></script>
+{% endblock %}
+
+{% block main_content %}
+    <div class="admin-container">
+        <div class="admin-top">
+            <h1 id="admin-greeting">Welcome to the Admin Dashboard</h1>
+            <div class="admin-actions">
+                <a href="{% url 'admin_logout' %}" class="btn logout">Logout</a>
+                <a href="{% url 'main_home' %}" class="btn back">Role Selection</a>
+            </div>
+        </div>
+        <p>Manage the voting system and monitor results here.</p>
+    </div>
+{% endblock %}

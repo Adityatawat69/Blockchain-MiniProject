@@ -1,0 +1,139 @@
+/* Apply background image to the entire page */
+body {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    margin: 0;
+    padding: 0;
+    background: url('../images/vote-bg.jpg');
+    background-position: center;
+    background-repeat: no-repeat;
+    background-size: cover;
+    background-attachment: fixed;
+    overflow: hidden;
+}
+
+/* Style for the container */
+.container {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    width: 100vw;
+    height: 100vh;
+    padding: 40px;
+    text-align: center;
+    background: rgba(255, 255, 255, 0.9);
+    border-radius: 15px;
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.2);
+}
+
+h1 {
+    font-size: 40px;
+    font-weight: bold;
+    margin-top: 20px;
+    color: #333;
+}
+
+/* Style for role selection buttons */
+.role-selection {
+    margin-top: 30px;
+}
+
+.role-btn {
+    display: inline-block;
+    margin: 10px;
+    padding: 15px 30px;
+    font-size: 18px;
+    font-weight: bold;
+    color: white;
+    background-color: #6200ea;
+    border: none;
+    border-radius: 50px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.role-btn.voter {
+    background-color: #00B0FF;
+}
+
+.role-btn.admin {
+    background-color: #FF4081;
+}
+
+.role-btn:hover {
+    background-color: #6200ea;
+    transform: scale(1.1);
+}
+
+/* Centering the Admin Login Popup */
+.popup {
+    display: none; /* Hidden by default */
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    background: rgba(0, 0, 0, 0.7); /* Dark background overlay */
+    display: flex; /* Enable flexbox for centering */
+    justify-content: center;
+    align-items: center;
+    z-index: 1000; /* Ensure the popup is above other elements */
+}
+
+/* Centered Popup Content */
+.popup-content {
+    position: relative; /* Ensure positioning for close button */
+    background: rgba(255, 255, 255, 0.95); /* Slightly transparent white */
+    padding: 40px;
+    border-radius: 10px;
+    max-width: 500px;
+    width: 80%;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+    text-align: center;
+}
+
+/* Close Button (Now Inside Popup) */
+.close-btn {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    font-size: 25px;
+    color: #ff0000;
+    cursor: pointer;
+    background: none;
+    border: none;
+}
+
+/* Form Styles inside the popup */
+#admin-login-form input {
+    padding: 10px;
+    margin: 10px 0;
+    width: 100%;
+    border-radius: 5px;
+    border: 1px solid #ccc;
+}
+
+#admin-login-form button {
+    background-color: #FF4081;
+    padding: 10px 20px;
+    border: none;
+    border-radius: 5px;
+    color: white;
+    cursor: pointer;
+    font-size: 16px;
+    transition: all 0.3s ease;
+}
+
+#admin-login-form button:hover {
+    background-color: #6200ea;
+    transform: scale(1.1);
+}
+
+#admin-login-form p {
+    color: red;
+    display: none;
+}

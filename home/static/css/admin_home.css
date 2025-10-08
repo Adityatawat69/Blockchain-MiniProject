@@ -1,0 +1,19 @@
+/* Styling for the admin home page */
+.admin-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    height: 100vh;
+    text-align: center;
+}
+
+.admin-container h1 {
+    font-size: 2.5rem;
+    color: #6a0dad;
+}
+
+.admin-container p {
+    font-size: 1.2rem;
+    color: #444;
+}

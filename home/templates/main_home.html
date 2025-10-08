@@ -1,0 +1,41 @@
+{% load static %}
+
+
+
+{% block head %}
+<link rel="stylesheet" href="{% static 'css/main_home.css' %}">
+<script src="{% static 'scripts/main_home.js' %}"></script>
+{% endblock %}
+
+{% block main_content %}
+<div class="container">
+    <h1>Welcome to the Online Voting System</h1>
+    <p>Select your role to proceed:</p>
+
+    <div class="role-selection">
+        <a href="{% url 'voter_home' %}" class="role-btn voter">Enter as Voter</a>
+        <!-- <a href="{% url 'admin_home' %}" class="role-btn voter">Enter as Admin</a> -->
+        <button id="admin-login-btn" class="role-btn admin">Enter as Admin</button>
+        
+    </div>
+</div>
+
+<!-- 🔹 Admin Login Popup (Initially Hidden) -->
+<div id="admin-login-popup" class="popup" style="display: none;">
+    <div class="popup-content">
+        <span class="close-btn">&times;</span>
+        <h2>Admin Login</h2>
+        <form id="admin-login-form">
+            {% csrf_token %}
+            <label for="username">Username</label>
+            <input type="text" id="username" name="username" required>
+
+            <label for="password">Password</label>
+            <input type="password" id="password" name="password" required>
+
+            <button type="submit">Login</button>
+            <p id="error-message" style="color: red; display: none;">Invalid Credentials!</p>
+        </form>
+    </div>
+</div>
+{% endblock %}
